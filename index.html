@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbearia Doh Alves</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Barbearia Doh Alves, em Santa Cruz do Capibaribe (PE). Corte, degradê e barba com hora marcada, num espaço climatizado. Agende pelo CashBarber.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23142238' stroke='%23c49a4a' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='32' fill='%23e2c27a'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+
+@font-face{font-family:Cormorant;src:url(fontes/cormorant-garamond-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fontes/cormorant-garamond-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(fontes/manrope-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fontes/manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fontes/cinzel-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  color-scheme:dark;
+  --verde:#0d1726;--verde2:#142238;--verde3:#1d3150;--noite:#08101c;
+  --latao:#c49a4a;--latao2:#e2c27a;--latao3:#8a6a2c;
+  --couro:#6b2a1e;--couro2:#8e3a28;
+  --creme:#efe6d2;--suave:#b6bfcc;--tinta:#070c16;
+  --s:Cormorant,"Cormorant Garamond",Georgia,serif;
+  --c:Manrope,"Segoe UI",system-ui,sans-serif;
+  --g:Cinzel,"Trajan Pro",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--verde);color:var(--creme);font:16px/1.6 var(--c);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--latao2);outline-offset:3px}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lim{max-width:1200px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{font:600 .78rem var(--g);letter-spacing:.28em;color:var(--latao2);text-transform:uppercase}
+.titulo{font:500 clamp(2.4rem,5vw,4.2rem)/1.02 var(--s);margin:10px 0 14px;letter-spacing:-.01em}
+.titulo em{font-style:italic;color:var(--latao2)}
+.sub{color:var(--suave);max-width:36em;margin:0 0 30px}
+.filete{display:flex;align-items:center;gap:14px;color:var(--latao);margin:0 0 6px}
+.filete::before,.filete::after{content:"";height:1px;width:44px;background:currentColor}
+.bt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;font:700 .82rem var(--c);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--latao);transition:background .25s,color .25s}
+.bt.p{background:linear-gradient(180deg,var(--latao2),var(--latao));color:var(--tinta);border-color:var(--latao2)}
+.bt.p:hover{background:var(--creme)}
+.bt.s{color:var(--latao2)}
+.bt.s:hover{background:rgba(196,154,74,.12)}
+.bt:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+.bt[disabled]{opacity:.4;cursor:not-allowed}
+
+/* poste de barbeiro = progresso da página */
+.poste{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:16px;height:46vh;z-index:20;pointer-events:none}
+.poste .vidro{position:absolute;inset:14px 0;border-radius:8px;border:1px solid var(--latao);overflow:hidden;background:rgba(0,0,0,.35)}
+.poste .listras{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--creme) 0 8px,#b3262c 8px 16px,var(--creme) 16px 24px,#1d3a6e 24px 32px);clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);background-position:0 var(--y,0px)}
+.poste::before,.poste::after{content:"";position:absolute;left:-3px;right:-3px;height:14px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,var(--latao3),var(--latao2),var(--latao3))}
+.poste::before{top:0}.poste::after{bottom:0;border-radius:3px 3px 7px 7px}
+@media (max-width:900px){.poste{display:none}}
+
+/* cabeçalho */
+.topo{position:sticky;top:0;z-index:30;background:rgba(8,16,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,154,74,.35)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--noite);z-index:31}
+.topo{top:env(safe-area-inset-top,0px)}
+.topo .lim{display:flex;align-items:center;gap:22px;padding-block:12px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca .mono{width:44px;height:44px;border-radius:50%;border:1px solid var(--latao);display:grid;place-items:center;font:700 1.5rem var(--s);color:var(--latao2);background:var(--verde2)}
+.marca b{display:block;font:600 1rem var(--g);letter-spacing:.2em}
+.marca small{display:block;font-size:.68rem;letter-spacing:.2em;color:var(--suave);text-transform:uppercase}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.menu a{text-decoration:none;color:var(--suave);padding:6px 0;border-bottom:1px solid transparent}
+.menu a:hover{color:var(--latao2);border-color:var(--latao)}
+.topo .bt{min-height:42px;padding:8px 18px}
+.aviso{margin:0;background:var(--latao);color:var(--tinta);font-size:12.5px;font-weight:700;text-align:center;padding:6px 16px;letter-spacing:.02em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(60% 70% at 72% 38%,rgba(226,194,122,.16),transparent 70%),
+  repeating-linear-gradient(90deg,var(--verde) 0 120px,var(--verde2) 120px 122px)}
+.hero .lim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:clamp(560px,calc(100svh - 110px),820px);padding-block:40px}
+.hero h1{font:500 clamp(3rem,6.6vw,5.8rem)/.98 var(--s);margin:16px 0 18px;letter-spacing:-.015em}
+.hero h1 em{color:var(--latao2)}
+.hero .lead{font-size:1.1rem;color:var(--suave);max-width:28em;margin:0 0 30px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.selo-h{display:flex;gap:28px;margin-top:38px;color:var(--suave);font-size:.82rem;letter-spacing:.08em;flex-wrap:wrap}
+.selo-h b{display:block;font:500 1.9rem/1 var(--s);color:var(--creme);letter-spacing:0}
+.cena{position:relative;width:100%;max-width:540px;justify-self:center;aspect-ratio:500/560}
+.cena svg{width:100%;height:100%;overflow:visible}
+.cadeira{transform-box:view-box;transform-origin:250px 400px}
+.anim .cadeira{animation:girar 2.2s cubic-bezier(.5,0,.2,1) .3s both}
+@keyframes girar{0%{transform:scaleX(-1) translateY(18px)}45%{transform:scaleX(-.05) translateY(8px)}100%{transform:none}}
+.luz{animation:luz 4s ease-in-out infinite alternate}
+@keyframes luz{to{opacity:.65}}
+.cena .poste-h .faixas{animation:subir 2.6s linear infinite}
+@keyframes subir{to{transform:translateY(-32px)}}
+.legenda{position:absolute;left:0;bottom:2%;font:italic 500 1.05rem var(--s);color:var(--latao2)}
+
+/* rituais */
+.secao{padding-block:clamp(70px,9vw,120px)}
+.rituais{background:var(--noite);border-block:1px solid rgba(196,154,74,.3)}
+.carta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 60px;margin-top:10px}
+.ritual{padding:18px 0;border-bottom:1px solid rgba(196,154,74,.2)}
+.ritual .lin{display:flex;align-items:baseline;gap:10px}
+.ritual h3{font:600 1.55rem var(--s);margin:0}
+.ritual .pont{flex:1;border-bottom:1px dotted rgba(196,154,74,.55);transform:translateY(-6px)}
+.ritual .pr{font:600 1.45rem var(--s);color:var(--latao2)}
+.ritual p{margin:4px 0 0;color:var(--suave);font-size:.94rem}
+.ritual .dur{font:600 .7rem var(--g);letter-spacing:.2em;color:var(--latao)}
+
+
+/* serviços: linha com link de agendar */
+.ritual .ag{font:700 .72rem var(--c);letter-spacing:.14em;text-transform:uppercase;color:var(--latao2);text-decoration:none;white-space:nowrap}
+.ritual .ag:hover{color:var(--creme)}
+.nota{margin:26px 0 0;color:var(--suave);font-size:.9rem;border-left:2px solid var(--latao);padding-left:14px;max-width:44em}
+
+/* como agendar */
+.agenda{background:var(--noite);border-block:1px solid rgba(196,154,74,.3)}
+.passos{list-style:none;margin:10px 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:p}
+.passos li{border:1px solid rgba(196,154,74,.4);padding:26px 24px;position:relative;background:var(--verde)}
+.passos li::before{counter-increment:p;content:"0" counter(p);font:500 2.6rem/1 var(--s);color:var(--latao2);display:block;margin-bottom:12px}
+.passos b{display:block;font:600 1.35rem var(--s);margin-bottom:6px}
+.passos p{margin:0;color:var(--suave);font-size:.94rem}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:10px}
+.galeria figure{margin:0;position:relative;overflow:hidden;border:1px solid rgba(196,154,74,.35);aspect-ratio:4/5;background:var(--verde2)}
+.galeria figure:first-child{aspect-ratio:auto}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
+.galeria figcaption{position:absolute;left:10px;bottom:10px;background:rgba(8,16,28,.82);color:var(--creme);font-size:.74rem;letter-spacing:.06em;padding:5px 9px}
+
+/* avaliações */
+.aval-topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.nota-g{display:flex;align-items:center;gap:16px}
+.nota-g b{font:500 4rem/1 var(--s);color:var(--latao2)}
+.nota-g span{color:var(--suave);font-size:.9rem;line-height:1.4}
+.estrelas{color:var(--latao2);letter-spacing:.15em;font-size:1.1rem}
+.depo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.depo blockquote{margin:0;border:1px solid rgba(196,154,74,.35);padding:24px 26px;background:var(--verde2)}
+.depo p{margin:8px 0 12px;font:500 1.3rem/1.35 var(--s)}
+.depo cite{font-style:normal;font-size:.8rem;letter-spacing:.1em;color:var(--suave);text-transform:uppercase}
+
+.endereco .bloco a{color:var(--latao2)}
+.horario{margin:0;padding:0;list-style:none;color:var(--suave);font-size:.92rem}
+.horario li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted rgba(196,154,74,.25)}
+.horario li b{color:var(--creme);font-weight:400}
+.flutua{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (min-width:901px){.flutua{display:none}}
+/* endereço */
+.endereco .lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid rgba(196,154,74,.4)}
+.endereco .bloco{padding:28px;border-right:1px solid rgba(196,154,74,.25)}
+.endereco .bloco:last-child{border-right:0}
+.endereco h3{font:600 1.5rem var(--s);margin:6px 0 8px}
+.endereco p{margin:0;color:var(--suave)}
+.rodape{text-align:center;padding-block:40px;border-top:1px solid rgba(196,154,74,.3);color:var(--suave);font-size:.88rem}
+.rodape .mono{font:700 2rem var(--s);color:var(--latao2);display:block;margin-bottom:6px}
+
+@media (min-width:901px){.planta{position:sticky;top:92px}}
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .lim{grid-template-columns:1fr;min-height:0;text-align:center}
+  .hero .lead{margin-inline:auto}.acoes,.selo-h{justify-content:center}
+  .cena{max-width:360px;order:-1}
+  .carta,.reserva .lim,.socios .lim{grid-template-columns:1fr}
+  .endereco .lim{grid-template-columns:1fr}.endereco .bloco{border-right:0;border-bottom:1px solid rgba(196,154,74,.25)}
+}
+@media (max-width:560px){
+  .marca small{display:none}
+  .campos{grid-template-columns:1fr}
+  .horas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .painel{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media (max-width:900px){.passos,.depo{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 1fr}.galeria figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
+
+/* hero: selo com a logo */
+.selo{position:relative;width:min(100%,460px);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.selo .anel{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.selo .gira{transform-origin:200px 200px;animation:gira 40s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.selo::before{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(19,71,194,.55),transparent 70%);filter:blur(30px)}
+.logo-g{position:relative;width:58%;height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(226,194,122,.7),0 0 0 10px rgba(8,16,28,.6),0 0 0 11px rgba(196,154,74,.35),0 30px 70px rgba(0,0,0,.55)}
+.card{position:absolute;background:rgba(10,20,38,.88);backdrop-filter:blur(8px);border:1px solid rgba(196,154,74,.5);padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:flutua 6s ease-in-out infinite alternate}
+.card p{margin:4px 0 2px;font:500 1.05rem/1.25 var(--s);max-width:13em}
+.card small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.c1{left:-14%;bottom:-3%}
+.c2{right:-4%;top:10%;display:flex;align-items:center;gap:12px;animation-delay:-3s}
+.c2 b{font:500 2.4rem/1 var(--s);color:var(--latao2)}
+.c2 span{font-size:.8rem;color:var(--suave);line-height:1.35}
+@keyframes flutua{to{transform:translateY(-10px)}}
+@media (max-width:900px){.selo{width:min(100%,340px);order:-1;margin-top:8px}.c1{display:none}.c2{right:-2%;top:2%}.card p{font-size:.95rem}}
+.rodape a{color:var(--latao2)}
+.marca .logo{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--latao)}
+.logo-r{display:block;margin:0 auto 10px;border-radius:50%;box-shadow:0 0 0 1px var(--latao)}
+.hero{background:radial-gradient(55% 65% at 75% 40%,rgba(19,71,194,.45),transparent 70%),radial-gradient(40% 50% at 70% 30%,rgba(226,194,122,.12),transparent 70%),repeating-linear-gradient(90deg,var(--verde) 0 120px,var(--verde2) 120px 122px)}
+.extras{background:linear-gradient(180deg,#0f2a6b,var(--verde));border-block:1px solid rgba(196,154,74,.3)}
+.extras .lim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px}
+.cx{border:1px solid rgba(196,154,74,.45);padding:clamp(24px,4vw,40px);background:rgba(8,16,28,.55)}
+.cx .titulo{font-size:clamp(2rem,3.6vw,3rem)}
+.cx ul{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:10px}
+.cx li{padding-left:28px;position:relative;color:var(--creme)}
+.cx li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border:solid var(--latao2);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.cert{background:var(--creme);color:var(--tinta);padding:22px 22px 18px;margin:18px 0 0;border:6px double #c49a4a;text-align:center}
+.cert b{display:block;font:600 .7rem var(--g);letter-spacing:.3em;color:#8a6a2c}
+.cert strong{display:block;font:600 2rem/1.1 var(--s);margin:6px 0}
+.cert span{font-size:.85rem;color:#3c4556}
+@media (max-width:900px){.extras .lim{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<p class="aviso">Prévia exclusiva para a Barbearia Doh Alves, feita pela Byte &amp; Forma. Valores, planos e parte das fotos serão ajustados com vocês.</p>
+<header class="topo gut">
+  <div class="lim">
+    <a class="marca" href="#inicio"><img class="logo" src="img/logo.webp" alt="" width="48" height="48"><span><b>DOH ALVES</b><small>Barbearia · Santa Cruz do Capibaribe</small></span></a>
+    <nav class="menu" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#clube">Assinatura</a><a href="#agendar">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#onde">Onde estamos</a></nav>
+    <a class="bt p" href="https://cashbarber.com.br/barbeariadohalves" target="_blank" rel="noopener">Agendar</a>
+  </div>
+</header>
+<div class="poste" aria-hidden="true"><div class="vidro"><div class="listras" id="listras"></div></div></div>
+
+<main id="inicio">
+<section class="hero gut" aria-labelledby="t-hero">
+  <div class="lim">
+    <div>
+      <span class="filete kicker">Desde 2015 · Santa Cruz do Capibaribe</span>
+      <h1 id="t-hero">Barbearia para homens <em>de atitude</em>.</h1>
+      <p class="lead">Degradê, barba, pele e cabelo num espaço climatizado, com atendimento na hora que você marcou. Escolha seu horário em menos de um minuto.</p>
+      <div class="acoes"><a class="bt p" href="https://cashbarber.com.br/barbeariadohalves" target="_blank" rel="noopener">Agendar meu horário</a><a class="bt s" href="https://wa.me/5581997304669?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Doh%20Alves." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+      <div class="selo-h"><span><b>2015</b>na ativa</span><span><b>Climatizada</b>conforto do início ao fim</span><span><b>Online</b>agenda 24h</span></div>
+    </div>
+    <div class="selo" aria-label="Logo da Barbearia Doh Alves com a nota 4,9 no Google">
+      <svg class="anel" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><path id="circ" d="M200 200 m-168 0 a168 168 0 1 1 336 0 a168 168 0 1 1 -336 0"/></defs>
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#c49a4a" stroke-width="1" opacity=".5"/>
+        <circle cx="200" cy="200" r="146" fill="none" stroke="#c49a4a" stroke-width="1" opacity=".5"/>
+        <g class="gira"><text font-family="Cinzel, Georgia, serif" font-size="17" letter-spacing="7.2" fill="#e2c27a"><textPath href="#circ">BARBEARIA DOH ALVES · DESDE 2015 · SANTA CRUZ DO CAPIBARIBE ·</textPath></text></g>
+      </svg>
+      <img class="logo-g" src="img/logo.webp" alt="Logo da Barbearia Doh Alves" width="240" height="240">
+      <div class="card c1"><span class="estrelas" aria-hidden="true">★★★★★</span><p>“Só confio meu degradê a Renan!”</p><small>Avaliação no Google</small></div>
+      <div class="card c2"><b>4,9</b><span>nota no Google<br>39 avaliações</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="rituais secao gut" id="servicos" aria-labelledby="t-serv">
+  <div class="lim">
+    <span class="filete kicker">Serviços</span>
+    <h2 class="titulo" id="t-serv">Do corte <em>à barba feita</em>.</h2>
+    <p class="sub">Do corte ao cuidado com a pele. Escolha o serviço, o profissional e o horário direto na agenda online, onde aparecem os valores.</p>
+    <div class="carta" id="carta"></div>
+    <p class="nota">Lista montada a partir do Instagram da casa. Na versão final, conferimos com vocês os serviços e se os valores aparecem no site.</p>
+  </div>
+</section>
+
+<section class="secao gut" id="casa" aria-labelledby="t-casa">
+  <div class="lim">
+    <span class="filete kicker">A casa</span>
+    <h2 class="titulo" id="t-casa">A fachada azul <em>que Santa Cruz conhece</em>.</h2>
+    <p class="sub">Desde 2015 no Bela Vista. Você chega no seu horário e senta na cadeira: ambiente climatizado, recepção atenciosa e corte feito com calma.</p>
+    <div class="galeria">
+      <figure><img src="img/fachada.webp" alt="Fachada azul da Barbearia Doh Alves, com o letreiro iluminado e o número 300 B" loading="lazy"><figcaption>A fachada da Doh Alves</figcaption></figure>
+      <figure><img src="img/tesoura.webp" alt="Barbeiro finalizando um corte (foto ilustrativa)" loading="lazy"><figcaption>Foto ilustrativa · entra um corte de vocês</figcaption></figure>
+      <figure><img src="img/navalha.webp" alt="Barba sendo feita na navalha (foto ilustrativa)" loading="lazy"><figcaption>Foto ilustrativa · entra uma barba de vocês</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="extras secao gut" id="clube" aria-label="Assinatura e primeiro corte">
+  <div class="lim">
+    <div class="cx">
+      <span class="filete kicker">Barbearia por assinatura</span>
+      <h2 class="titulo">Cabelo sempre em dia, <em>com valor fixo</em>.</h2>
+      <p class="sub">Assine um plano e mantenha o visual alinhado o mês inteiro, sem se preocupar com o valor de cada visita.</p>
+      <ul><li>Um valor fixo por mês</li><li>Agendamento pelo mesmo link de sempre</li><li>Para quem não deixa o corte crescer</li></ul>
+      <a class="bt p" href="https://wa.me/5581997304669?text=Ol%C3%A1!%20Quero%20conhecer%20os%20planos%20de%20assinatura%20da%20Doh%20Alves." target="_blank" rel="noopener">Quero conhecer os planos</a>
+    </div>
+    <div class="cx">
+      <span class="filete kicker">Primeiro corte</span>
+      <h2 class="titulo">Uma memória <em>para a vida toda</em>.</h2>
+      <p class="sub" style="margin-bottom:0">O primeiro corte do bebê é especial para a família. Aqui ele sai com certificado.</p>
+      <div class="cert" role="img" aria-label="Certificado Meu primeiro corte, da Barbearia Doh Alves"><b>CERTIFICADO</b><strong>Meu 1º corte</strong><span>Barbearia Doh Alves · Santa Cruz do Capibaribe</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="agenda secao gut" id="agendar" aria-labelledby="t-ag">
+  <div class="lim">
+    <span class="filete kicker">Como agendar</span>
+    <h2 class="titulo" id="t-ag">Agende <em>em 3 toques</em>.</h2>
+    <p class="sub">A Doh Alves atende só com hora marcada, para ninguém ficar esperando. A agenda é online e funciona a qualquer hora.</p>
+    <ol class="passos">
+      <li><b>Toque em Agendar</b><p>Você vai para a agenda da Doh Alves no CashBarber.</p></li>
+      <li><b>Escolha tudo</b><p>Serviço, profissional, dia e o horário livre que for melhor para você.</p></li>
+      <li><b>Confirme</b><p>Seu horário fica reservado. É só chegar na hora marcada.</p></li>
+    </ol>
+    <div class="acoes"><a class="bt p" href="https://cashbarber.com.br/barbeariadohalves" target="_blank" rel="noopener">Abrir a agenda online</a><a class="bt s" href="https://wa.me/5581997304669?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="secao gut" id="avaliacoes" aria-labelledby="t-av">
+  <div class="lim">
+    <div class="aval-topo">
+      <div><span class="filete kicker">Quem senta, volta</span>
+      <h2 class="titulo" id="t-av">O que dizem <em>no Google</em>.</h2></div>
+      <div class="nota-g"><b>4,9</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><br>39 avaliações no Google</span></div>
+    </div>
+    <div class="depo">
+      <blockquote><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“Melhor barbeiro de Santa Cruz do Capibaribe, só confio meu degradê a Renan!”</p><cite>Cliente · avaliação no Google</cite></blockquote>
+      <blockquote><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“A melhor barbearia de Santa Cruz do Capibaribe. Ótimo atendimento e ainda conta com a melhor recepção.”</p><cite>Cliente · avaliação no Google</cite></blockquote>
+      <blockquote><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“Atendimento de ótima qualidade, os cortes são muito bem feitos, o local é bem agradável.”</p><cite>Cliente · avaliação no Google</cite></blockquote>
+      <blockquote><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>“Renan é um excelente barbeiro... nota 10 para o atendimento e corte de cabelo.”</p><cite>Cliente · avaliação no Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="endereco secao gut" id="onde" aria-labelledby="t-end">
+  <h2 class="sr" id="t-end">Endereço, horário e contato</h2>
+  <div class="lim">
+    <div class="bloco"><span class="kicker">Endereço</span><h3>Bela Vista</h3><p>R. Zeneide Lira Ferreira de Moraes<br>Santa Cruz do Capibaribe · PE<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia%20Doh%20Alves%20Santa%20Cruz%20do%20Capibaribe&amp;query_place_id=ChIJN2ZYir5zqQcRsTS6L29oW2g" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div>
+    <div class="bloco"><span class="kicker">Horário</span><h3>Segunda a sábado</h3>
+      <ul class="horario">
+        <li>Segunda<b>13h30 às 19h</b></li>
+        <li>Terça e quarta<b>8h às 12h · 13h30 às 19h</b></li>
+        <li>Quinta e sexta<b>8h às 12h · 13h30 às 20h</b></li>
+        <li>Sábado<b>8h às 15h</b></li>
+        <li>Domingo<b>fechado</b></li>
+      </ul></div>
+    <div class="bloco"><span class="kicker">Contato</span><h3>(81) 99730-4669</h3><p>Também (81) 99336-7690.<br>Agenda online no CashBarber, dúvidas pelo <a href="https://wa.me/5581997304669" target="_blank" rel="noopener">WhatsApp</a>.<br><a href="https://www.instagram.com/barbearia_doh_alves/" target="_blank" rel="noopener">@barbearia_doh_alves</a></p></div>
+  </div>
+</section>
+</main>
+<footer class="rodape gut"><img class="logo-r" src="img/logo.webp" alt="Logo da Barbearia Doh Alves" width="84" height="84">Barbearia Doh Alves · Santa Cruz do Capibaribe, PE<br>Prévia desenvolvida pela <a href="https://byteeforma.com.br" target="_blank" rel="noopener">Byte &amp; Forma</a>.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+(function(){const g=document.querySelector(".poste-h .faixas");if(!g)return;let h="";for(let i=-2;i<12;i++){const y=110+i*32;h+=`<path d="M432 ${y} L466 ${y-22} L466 ${y-6} L432 ${y+16}Z" fill="#b3262c"/><path d="M432 ${y+16} L466 ${y-6} L466 ${y+4} L432 ${y+26}Z" fill="#1d3a6e"/>`}g.innerHTML=h})();
+const lis=$("listras");
+function prog(){const t=document.documentElement,max=t.scrollHeight-innerHeight,p=max>0?scrollY/max:0;lis.style.setProperty("--p",(p*100).toFixed(1)+"%");lis.style.setProperty("--y",(scrollY*.3).toFixed(0)+"px")}
+addEventListener("scroll",prog,{passive:true});prog();
+const AG="https://cashbarber.com.br/barbeariadohalves";
+const SERV=[
+  {n:"Corte degradê",d:"Do navalhado ao low fade, com acabamento na navalha."},
+  {n:"Corte social",d:"Máquina e tesoura, para o dia a dia ou o trabalho."},
+  {n:"Barba",d:"Desenho, toalha quente e acabamento na navalha."},
+  {n:"Corte e barba",d:"O combo completo, numa sessão só."},
+  {n:"Pezinho e contorno",d:"Para manter o corte alinhado entre uma visita e outra."},
+  {n:"Sobrancelha",d:"Limpeza e alinhamento na navalha."},
+  {n:"Limpeza de pele masculina",d:"Higienização, esfoliação, extração de cravos e hidratação."},
+  {n:"Realinhamento capilar",d:"Reduz o volume, controla o frizz e alisa os fios sem prejudicar o cabelo."}
+];
+$("carta").innerHTML=SERV.map(s=>`<div class="ritual"><div class="lin"><h3>${s.n}</h3><span class="pont"></span><a class="ag" href="${AG}" target="_blank" rel="noopener">Agendar →</a></div><p>${s.d}</p></div>`).join("");
+</script>
+
+</body>
+</html>
